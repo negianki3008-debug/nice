@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Result Management Portal - Check student results online quickly and securely.">
+  <title>Result Management Portal</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== Navigation Bar ==================== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <i class="fas fa-graduation-cap"></i>
+        <span>Result<span class="logo-accent">Portal</span></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu">
+        <span class="hamburger"></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active" data-tab="home"><i class="fas fa-home"></i> Home</a></li>
+          <li><a href="#student-result" class="nav-link" data-tab="student-result"><i class="fas fa-user-graduate"></i> Student Result</a></li>
+          <li><a href="#search-result" class="nav-link" data-tab="search-result"><i class="fas fa-search"></i> Search Result</a></li>
+          <li><a href="#about" class="nav-link" data-tab="about"><i class="fas fa-info-circle"></i> About</a></li>
+          <li><a href="#contact" class="nav-link" data-tab="contact"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== Main Content ==================== -->
+  <main class="main-content">
+
+    <!-- ---------- Home Section ---------- -->
+    <section id="home" class="section active-section">
+      <div class="hero">
+        <div class="hero-bg-shapes">
+          <div class="shape shape-1"></div>
+          <div class="shape shape-2"></div>
+          <div class="shape shape-3"></div>
+        </div>
+        <div class="hero-content glass-card">
+          <span class="hero-badge"><i class="fas fa-star"></i> Trusted Result Portal</span>
+          <h1 class="hero-title">Welcome to <span class="text-gradient">Result Portal</span></h1>
+          <p class="hero-subtitle">
+            Access your academic results instantly. Fast, secure, and reliable — your gateway to academic excellence.
+          </p>
+          <div class="hero-actions">
+            <a href="#student-result" class="btn btn-primary nav-link" data-tab="student-result">
+              <i class="fas fa-search"></i> Check Your Result
+            </a>
+            <a href="#about" class="btn btn-secondary nav-link" data-tab="about">
+              <i class="fas fa-arrow-right"></i> Learn More
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-number">5,000+</span>
+              <span class="stat-label">Students</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">99.9%</span>
+              <span class="stat-label">Uptime</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">24/7</span>
+              <span class="stat-label">Access</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Student Result Section ---------- -->
+    <section id="student-result" class="section">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fas fa-id-card"></i> Student Portal</span>
+          <h2 class="section-title">Check Your <span class="text-gradient">Result</span></h2>
+          <p class="section-desc">Enter your roll number and name to view your academic performance.</p>
+        </div>
+
+        <div class="form-card glass-card">
+          <form id="resultForm" novalidate>
+            <div class="form-group">
+              <label for="rollNumber">
+                <i class="fas fa-hashtag"></i> Roll Number
+              </label>
+              <input
+                type="text"
+                id="rollNumber"
+                name="rollNumber"
+                placeholder="e.g. 101"
+                autocomplete="off"
+              >
+              <span class="error-message" id="rollNumberError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="studentName">
+                <i class="fas fa-user"></i> Student Name
+              </label>
+              <input
+                type="text"
+                id="studentName"
+                name="studentName"
+                placeholder="e.g. John Doe"
+                autocomplete="off"
+              >
+              <span class="error-message" id="studentNameError"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              <i class="fas fa-search"></i> Check Result
+              <span class="btn-shine"></span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Search Result Section ---------- -->
+    <section id="search-result" class="section">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fas fa-chart-bar"></i> Result Display</span>
+          <h2 class="section-title">Search <span class="text-gradient">Result</span></h2>
+          <p class="section-desc">Your detailed academic result will appear here after verification.</p>
+        </div>
+
+        <!-- Placeholder when no result searched yet -->
+        <div id="resultPlaceholder" class="placeholder-card glass-card">
+          <i class="fas fa-file-alt placeholder-icon"></i>
+          <h3>No Result to Display</h3>
+          <p>Go to the <strong>Student Result</strong> tab and enter your details to view your result.</p>
+          <a href="#student-result" class="btn btn-secondary nav-link" data-tab="student-result">
+            <i class="fas fa-arrow-left"></i> Go to Student Result
+          </a>
+        </div>
+
+        <!-- Result Not Found Message -->
+        <div id="resultNotFound" class="not-found-card glass-card hidden">
+          <i class="fas fa-exclamation-triangle not-found-icon"></i>
+          <h3>Result Not Found</h3>
+          <p>No matching record found. Please verify your roll number and name, then try again.</p>
+          <a href="#student-result" class="btn btn-primary nav-link" data-tab="student-result">
+            <i class="fas fa-redo"></i> Try Again
+          </a>
+        </div>
+
+        <!-- Result Display Card -->
+        <div id="resultCard" class="result-card glass-card hidden">
+          <div class="result-header">
+            <div class="result-badge" id="resultStatusBadge">
+              <i class="fas fa-check-circle"></i>
+              <span id="resultStatusText">PASS</span>
+            </div>
+            <h3 class="result-student-name" id="displayName">—</h3>
+            <p class="result-meta">
+              <span><i class="fas fa-hashtag"></i> Roll: <strong id="displayRoll">—</strong></span>
+              <span><i class="fas fa-school"></i> Class: <strong id="displayClass">—</strong></span>
+            </p>
+          </div>
+
+          <div class="result-body">
+            <h4 class="marks-title"><i class="fas fa-book"></i> Subject-wise Marks</h4>
+            <div class="marks-table-wrapper">
+              <table class="marks-table" id="marksTable">
+                <thead>
+                  <tr>
+                    <th>Subject</th>
+                    <th>Marks</th>
+                    <th>Max</th>
+                  </tr>
+                </thead>
+                <tbody id="marksTableBody">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="result-summary">
+              <div class="summary-item">
+                <i class="fas fa-calculator"></i>
+                <div>
+                  <span class="summary-label">Total Marks</span>
+                  <span class="summary-value" id="displayTotal">—</span>
+                </div>
+              </div>
+              <div class="summary-item">
+                <i class="fas fa-percent"></i>
+                <div>
+                  <span class="summary-label">Percentage</span>
+                  <span class="summary-value" id="displayPercentage">—</span>
+                </div>
+              </div>
+              <div class="summary-item highlight">
+                <i class="fas fa-award"></i>
+                <div>
+                  <span class="summary-label">Grade</span>
+                  <span class="summary-value" id="displayGrade">—</span>
+                </div>
+              </div>
+              <div class="summary-item" id="summaryStatus">
+                <i class="fas fa-flag-checkered"></i>
+                <div>
+                  <span class="summary-label">Status</span>
+                  <span class="summary-value" id="displayStatus">—</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- About Section ---------- -->
+    <section id="about" class="section">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fas fa-university"></i> About Us</span>
+          <h2 class="section-title">About <span class="text-gradient">Result Portal</span></h2>
+          <p class="section-desc">Empowering students with instant, transparent access to their academic results.</p>
+        </div>
+
+        <div class="about-content glass-card">
+          <p class="about-text">
+            The <strong>Result Management Portal</strong> is a modern digital platform designed to streamline
+            the process of accessing academic results. Built with students in mind, our portal provides a
+            seamless, secure, and user-friendly experience for checking examination outcomes anytime, anywhere.
+          </p>
+          <p class="about-text">
+            We believe in transparency and accessibility. Our system automatically calculates totals, percentages,
+            grades, and pass/fail status — ensuring accurate and consistent results for every student.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card glass-card">
+            <div class="feature-icon">
+              <i class="fas fa-bolt"></i>
+            </div>
+            <h3>Instant Access</h3>
+            <p>Get your results in seconds with our fast and reliable search system.</p>
+          </div>
+          <div class="feature-card glass-card">
+            <div class="feature-icon icon-yellow">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3>Secure & Reliable</h3>
+            <p>Your academic data is handled with care and displayed accurately every time.</p>
+          </div>
+          <div class="feature-card glass-card">
+            <div class="feature-icon">
+              <i class="fas fa-mobile-alt"></i>
+            </div>
+            <h3>Fully Responsive</h3>
+            <p>Access your results on any device — desktop, tablet, or smartphone.</p>
+          </div>
+          <div class="feature-card glass-card">
+            <div class="feature-icon icon-yellow">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <h3>Detailed Analytics</h3>
+            <p>View subject-wise marks, totals, percentages, grades, and pass/fail status.</p>
+          </div>
+          <div class="feature-card glass-card">
+            <div class="feature-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <h3>24/7 Availability</h3>
+            <p>Check your results anytime — day or night, without any waiting.</p>
+          </div>
+          <div class="feature-card glass-card">
+            <div class="feature-icon icon-yellow">
+              <i class="fas fa-headset"></i>
+            </div>
+            <h3>Dedicated Support</h3>
+            <p>Our team is ready to help with any queries through the contact form.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Contact Section ---------- -->
+    <section id="contact" class="section">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fas fa-paper-plane"></i> Get in Touch</span>
+          <h2 class="section-title">Contact <span class="text-gradient">Us</span></h2>
+          <p class="section-desc">Have questions or need assistance? We'd love to hear from you.</p>
+        </div>
+
+        <div class="contact-wrapper">
+          <div class="contact-info glass-card">
+            <div class="contact-info-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <div>
+                <h4>Address</h4>
+                <p>123 Education Lane, Academic City, IN 110001</p>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <i class="fas fa-phone"></i>
+              <div>
+                <h4>Phone</h4>
+                <p>+91 98765 43210</p>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <i class="fas fa-envelope"></i>
+              <div>
+                <h4>Email</h4>
+                <p>support@resultportal.edu</p>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <i class="fas fa-clock"></i>
+              <div>
+                <h4>Working Hours</h4>
+                <p>Mon – Fri: 9:00 AM – 6:00 PM</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-card glass-card">
+            <form id="contactForm" novalidate>
+              <div class="form-group">
+                <label for="contactName">
+                  <i class="fas fa-user"></i> Name
+                </label>
+                <input
+                  type="text"
+                  id="contactName"
+                  name="contactName"
+                  placeholder="Your full name"
+                  autocomplete="name"
+                >
+                <span class="error-message" id="contactNameError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="contactEmail">
+                  <i class="fas fa-envelope"></i> Email
+                </label>
+                <input
+                  type="email"
+                  id="contactEmail"
+                  name="contactEmail"
+                  placeholder="your.email@example.com"
+                  autocomplete="email"
+                >
+                <span class="error-message" id="contactEmailError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="contactMessage">
+                  <i class="fas fa-comment-alt"></i> Message
+                </label>
+                <textarea
+                  id="contactMessage"
+                  name="contactMessage"
+                  rows="5"
+                  placeholder="Write your message here..."
+                ></textarea>
+                <span class="error-message" id="contactMessageError"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">
+                <i class="fas fa-paper-plane"></i> Submit
+                <span class="btn-shine"></span>
+              </button>
+            </form>
+
+            <!-- Success message after contact form submission -->
+            <div id="contactSuccess" class="contact-success hidden">
+              <i class="fas fa-check-circle"></i>
+              <p>Thank you! Your message has been sent successfully.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== Footer ==================== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="#home" class="footer-logo nav-link" data-tab="home">
+          <i class="fas fa-graduation-cap"></i>
+          Result<span class="logo-accent">Portal</span>
+        </a>
+        <p>Your trusted platform for academic result management.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home" class="nav-link" data-tab="home">Home</a></li>
+          <li><a href="#student-result" class="nav-link" data-tab="student-result">Student Result</a></li>
+          <li><a href="#search-result" class="nav-link" data-tab="search-result">Search Result</a></li>
+          <li><a href="#about" class="nav-link" data-tab="about">About</a></li>
+          <li><a href="#contact" class="nav-link" data-tab="contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#about" class="nav-link" data-tab="about">Features</a></li>
+          <li><a href="#contact" class="nav-link" data-tab="contact">Support</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4>Stay Updated</h4>
+        <p>Subscribe for result announcements and updates.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" placeholder="Your email" aria-label="Newsletter email">
+          <button type="submit" aria-label="Subscribe"><i class="fas fa-arrow-right"></i></button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Result Portal. All rights reserved. Built with <i class="fas fa-heart"></i> for students.</p>
+    </div>
+  </footer>
+
+  <!-- Custom JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
